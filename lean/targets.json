@@ -24,6 +24,30 @@
           "value": "该关系确立哈密顿量的一个对角对称性，其作用支撑在总自旋第三分量的零本征空间上。Pronko 在此扇区研究能谱的二重简并。"
         }
       },
+      "review": {
+        "boundary_cases": "N=4 is included. An N=2 literal cyclic extension reuses the third site and gives a counterexample to that extension, so the three-site model range is substantive. Endpoints of each Dyck path count in class membership.",
+        "correspondence": {
+          "conclusion": "ΞH=HΞ as linear operators on the entire complex tensor-product space.",
+          "correspondence": "Label one-site basis vectors by Fin 2, and number sites 0,…,N−1. The coordinate matrix of a tensor product has entries equal to products of entries of each local factor. The lifted projections are diagonal in the word basis. A permutation of sites exchanges word indices. Thus the finite matrix H equals (2.2)–(2.3) in coordinates. A balanced word has exactly one class C_{k,k}(N) with k=−min prefix height. Its signed word projector is included once in (4.1); all other words are absent. The equality of products is equivalent to the original commutator identity.",
+          "definitions": "Finite spin words index the standard tensor basis. The Pauli Z projections, site embeddings, cyclic swaps, singlet projectors and local densities reproduce §2.1. The class predicate reproduces §2.2 and the signed class sum reproduces (4.1).",
+          "hypotheses": "Every even N with the three nearest-neighbor sites distinct, equivalently N ≥ 4.",
+          "reviewer": "site-review-v1NAUxH8G66TLCOJtOQb4rQi8OhPCiUZ075_ALjWlt4",
+          "scope": "The §4.1 commutation relation [Ξ,H]=0, over even periodic chains with distinct local sites. Conjectures 1–4, the three proposed Cartan coefficients, and the analogous Motzkin annihilation question have distinct statement scopes in the batch. The shift anticommutation is described as immediate in the paper.",
+          "source_statement": "Andrei G. Pronko, Symmetries of the periodic Fredkin chain, arXiv:2507.18291v2 (30 September 2025), §4.1 printed pp. 9–10, first relation immediately after (4.1)."
+        },
+        "dependencies": "Sections 2.1, 2.2 and 4.1 and the basis convention of the fixed v2 preprint. The frozen Target.lean imports Mathlib only. Journal bibliographic identity from DOI 10.1088/1751-8121/ae1644 is confirmed by Crossref, while the preprint provides the verified full text.",
+        "domains": "Natural even chain lengths; finite spin words Fin N → Fin 2; full square complex matrices indexed by those words; integer prefix heights and natural class heights.",
+        "evidence": {
+          "audit_sha256": "4de300796c067b04f0659db646cd0df9b6d27ecadeee9ab1822dc3593b13392c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7b1677fdc8336a8ca756a07f8fa3d19a722b601e18d4849ea002d46c1c43758b"
+        },
+        "nonvacuity": "Every even N≥4 gives an actual chain. The balanced-word sector contains both signs of Ξ. Its orthogonal complementary word span receives zero.",
+        "preparer": "site-publication-31b997b16af685dcc7eb415040c77a894af8ef3a",
+        "reviewer": "site-review-v1NAUxH8G66TLCOJtOQb4rQi8OhPCiUZ075_ALjWlt4",
+        "source_sha256": "8aaa1f7284c0fbed7877f2dba308abcf43f8435780ed6f27deb5d5e000376e4b",
+        "target_digest": "15097aa708fde4b6a3e9121e37e9b3df854c923b3fb3e301679e77da78a09f3d"
+      },
       "source": {
         "authors": [
           "Andrei G. Pronko"
@@ -34,7 +58,7 @@
         "revision": "31b997b16af685dcc7eb415040c77a894af8ef3a",
         "sha256": "8aaa1f7284c0fbed7877f2dba308abcf43f8435780ed6f27deb5d5e000376e4b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "15097aa708fde4b6a3e9121e37e9b3df854c923b3fb3e301679e77da78a09f3d"
     }
   }
