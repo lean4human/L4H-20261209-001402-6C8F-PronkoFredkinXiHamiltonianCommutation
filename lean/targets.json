@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261209-001402-6C8F-PronkoFredkinXiHamiltonianCommutation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every even chain length $N\\ge 4$, does the Dyck-class operator $\\Xi$ commute with the periodic Fredkin Hamiltonian $H$? That is, does $[\\Xi,H]=0$ on $(\\mathbb C^2)^{\\otimes N}$?",
+          "title": "Commutation of Pronko’s Dyck-Class Operator with the Periodic Fredkin Hamiltonian",
+          "value": "It identifies a diagonal symmetry of the Hamiltonian supported on the zero eigenspace of the third component of total spin, the sector in which Pronko studies spectral doubling."
+        },
+        "zh": {
+          "statement": "对每个偶数链长 $N\\ge 4$，Dyck 路径类算符 $\\Xi$ 是否与周期 Fredkin 哈密顿量 $H$ 交换？也就是在 $(\\mathbb C^2)^{\\otimes N}$ 上是否有 $[\\Xi,H]=0$？",
+          "title": "Pronko 的 Dyck 路径类算符与周期 Fredkin 哈密顿量的交换关系",
+          "value": "该关系确立哈密顿量的一个对角对称性，其作用支撑在总自旋第三分量的零本征空间上。Pronko 在此扇区研究能谱的二重简并。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andrei G. Pronko"
+        ],
+        "locator": "§4.1, pp. 9–10, the first displayed relation after (4.1). The Hamiltonian is defined in §2.1, (2.2)–(2.3), and the Dyck classes in §2.2.",
+        "path": "README.md",
+        "prior_credit": "Andrei G. Pronko posed the relation in §4.1. The TrureTuring dossier gives a written proof by invariance of the parity of the Dyck-path depth under periodic Fredkin exchanges. The fixed Lean theorem PronkoFredkinXiCommutes.result proves the same full-space commutator identity for every even chain length with three distinct local sites.",
+        "revision": "31b997b16af685dcc7eb415040c77a894af8ef3a",
+        "sha256": "8aaa1f7284c0fbed7877f2dba308abcf43f8435780ed6f27deb5d5e000376e4b"
+      },
+      "state": "preparing",
+      "target_digest": "15097aa708fde4b6a3e9121e37e9b3df854c923b3fb3e301679e77da78a09f3d"
+    }
+  }
 }
