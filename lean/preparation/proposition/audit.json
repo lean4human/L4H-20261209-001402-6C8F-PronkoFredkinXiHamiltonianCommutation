@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "N = 4 is the first included length. At N = 2 the three-site density repeats a site and its literal modulo-2 extension gives a nonzero commutator.",
+      "clause": "periodic-spin-space",
+      "conclusion": "The matrix identity concerns the entire tensor-product space.",
+      "definitions": "Spin basis words are functions from Fin N into Fin 2. The entire operator algebra on the complex tensor product is represented by matrices indexed by those words.",
+      "dependencies": "Pronko §2.1, (2.1)–(2.3), and §4.1 (4.1).",
+      "hypotheses": "Even N with three distinct sites in each term is equivalent to even N ≥ 4.",
+      "nonvacuity": "For every even N ≥ 4 the spin space has dimension 2^N and the balanced sector contains words with N/2 up spins.",
+      "quantifiers": "Every even natural length satisfying 3 ≤ N is quantified.",
+      "scope_and_credit": "Andrei G. Pronko defines the periodic three-nearest-neighbor spin-1/2 model and introduces Ξ for even N.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each projection acts as zero on the opposite spin and as identity on the specified spin.",
+      "clause": "local-projectors",
+      "conclusion": "The resulting operators are exactly the spin projectors in the source.",
+      "definitions": "The two one-site projections are diagonal matrices diag(1,0) and diag(0,1). fredkinTensor takes the product of the one-site entries and fredkinSite inserts identity factors at other sites.",
+      "dependencies": "Pronko §2.1, p. 3, definitions before (2.1).",
+      "hypotheses": "Basis labels 0 and 1 represent up and down.",
+      "nonvacuity": "Both one-site projectors are nonzero.",
+      "quantifiers": "Each j is a site of the fixed chain.",
+      "scope_and_credit": "Pronko fixes the Pauli basis and projection conventions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "finRotate wraps the last site to site zero, and two successors implement j+2 modulo N.",
+      "clause": "periodic-hamiltonian",
+      "conclusion": "The matrix is the source periodic Hamiltonian, including both orientations of the controlled adjacent exchange.",
+      "definitions": "fredkinSwap is the permutation matrix of the site transposition of j and finRotate N j. fredkinSingletProjection is (I−P)/2. fredkinDensity uses the two matrix products in the stated order, and fredkinHamiltonian sums them.",
+      "dependencies": "Pronko §2.1, p. 3, (2.2)–(2.3).",
+      "hypotheses": "The three sites are distinct throughout the admitted range.",
+      "nonvacuity": "At N = 4, the adjacent swaps and controlled exchange terms act on distinct triples and are nonzero.",
+      "quantifiers": "The density is defined at every cyclic site j and summed over all Fin N.",
+      "scope_and_credit": "The Hamiltonian and cyclic boundary convention are those in the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty prefix and the full-length prefix are both included, so either endpoint can attain zero.",
+      "clause": "dyck-path-class",
+      "conclusion": "Class membership agrees with §2.2, including the required touch of the axis.",
+      "definitions": "fredkinPrefixHeight sums +1 for label 0 and −1 for label 1 over sites with index less than i. Adding a gives the path height.",
+      "dependencies": "Pronko §2.2, p. 4 and Fig. 1.",
+      "hypotheses": "a,b are nonnegative integer heights. The coordinate order typo in the printed start and endpoint sentence is resolved by Fig. 1, Δx=1, Δy=±1 and Sz=(b−a)/2.",
+      "nonvacuity": "The alternating up-down word belongs to C_{0,0}(N) for each even N, and the word with all downs followed by all ups belongs to C_{N/2,N/2}(N).",
+      "quantifiers": "All prefixes i from 0 through N are constrained and some such prefix attains zero.",
+      "scope_and_credit": "The equivalence classes follow the Dyck-path construction credited by Pronko to Salberger and Korepin.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=0 and k=N/2 occur. The complementary eigenspaces of the third spin component have zero Ξ action.",
+      "clause": "xi-operator",
+      "conclusion": "Ξ has diagonal entry (−1)^k on a word in that class. Every balanced word has unique k equal to minus its minimum prefix height, bounded by N/2. All unbalanced words receive zero.",
+      "definitions": "The tensor product of the selected one-site spin projections equals the product of the corresponding lifted projections, hence the projector onto the word. The signed sum is exactly (4.1).",
+      "dependencies": "Pronko §4.1, pp. 9–10, (4.1), and §2.1 definition of Sz.",
+      "hypotheses": "The length is even. Class C_{k,k}(N) entails that the word is balanced.",
+      "nonvacuity": "The alternating word has diagonal entry 1 and its one-site translate has diagonal entry −1.",
+      "quantifiers": "The outer sum covers all k from zero to N/2 inclusive, and the inner sum covers all spin words in C_{k,k}(N).",
+      "scope_and_credit": "Pronko introduces Ξ and explicitly specifies its support on the zero eigenvalue of the third spin component.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Even N ≥ 3 is equivalent to even N ≥ 4. The second relation involving cyclic shift is a separate identity which Pronko calls obvious.",
+      "clause": "commutator",
+      "conclusion": "The complete first displayed relation after (4.1) holds on the full complex state space.",
+      "definitions": "Equality of both products is equivalent to vanishing of the commutator in the complex matrix algebra.",
+      "dependencies": "Pronko §4.1, p. 10. The fixed upstream theorem PronkoFredkinXiCommutes.result addresses that same universal equation.",
+      "hypotheses": "Only the model definitions and even N ≥ 4 are required.",
+      "nonvacuity": "The Xi matrix and H are explicitly defined on every finite chain in the admitted range.",
+      "quantifiers": "The matrix equation is universally quantified over the full even three-site chain range.",
+      "scope_and_credit": "Pronko singles out [Ξ,H]=0 as requiring proof as of arXiv:2507.18291v2. The fixed TrureTuring dossier and Lean result give a depth-parity argument and its formal proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7b1677fdc8336a8ca756a07f8fa3d19a722b601e18d4849ea002d46c1c43758b",
+  "repository": "lean4human/L4H-20261209-001402-6C8F-PronkoFredkinXiHamiltonianCommutation",
+  "reviewer_operation": "site-review-v1NAUxH8G66TLCOJtOQb4rQi8OhPCiUZ075_ALjWlt4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Label one-site basis vectors by Fin 2, and number sites 0,…,N−1. The coordinate matrix of a tensor product has entries equal to products of entries of each local factor. The lifted projections are diagonal in the word basis. A permutation of sites exchanges word indices. Thus the finite matrix H equals (2.2)–(2.3) in coordinates. A balanced word has exactly one class C_{k,k}(N) with k=−min prefix height. Its signed word projector is included once in (4.1); all other words are absent. The equality of products is equivalent to the original commutator identity. The first displayed relation after (4.1) is singled out on p. 10 by the sentence “The first relation may require a proof though we find it satisfied in all checks”. The fixed PDF identifies the sole author Andrei G. Pronko and the v2 date. The bilingual submission, frozen manuscript and actual Target.lean agree. The public and administrator snapshots yielded no same-target candidate; the nine new Pronko queue entries correspond to different source questions, including this one. The source paper calls the second displayed relation obvious. The asserted range uses the distinct three-site density of §2.1.",
+  "source_digest": "8aaa1f7284c0fbed7877f2dba308abcf43f8435780ed6f27deb5d5e000376e4b",
+  "target_id": "proposition"
+}

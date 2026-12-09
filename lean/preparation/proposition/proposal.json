@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every even chain length $N\\ge 4$, does the Dyck-class operator $\\Xi$ commute with the periodic Fredkin Hamiltonian $H$?",
+      "id": "periodic-spin-space",
+      "lean_fragment": "abbrev FredkinWord (N : ℕ) := Fin N → Fin 2\nabbrev FredkinOperator (N : ℕ) := Matrix (FredkinWord N) (FredkinWord N) ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $n_j^\\uparrow,n_j^\\downarrow$ for the projections onto spin up and down at site $j$",
+      "id": "local-projectors",
+      "lean_fragment": "def fredkinPauliZ : Matrix (Fin 2) (Fin 2) ℂ := !![1, 0; 0, -1]\n\nnoncomputable def fredkinUp : Matrix (Fin 2) (Fin 2) ℂ :=\n  (1 / 2 : ℂ) • (1 + fredkinPauliZ)\n\nnoncomputable def fredkinDown : Matrix (Fin 2) (Fin 2) ℂ :=\n  (1 / 2 : ℂ) • (1 - fredkinPauliZ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$H=\\sum_{j=1}^N\\bigl(n_j^\\uparrow\\Pi_{j+1,j+2}+\\Pi_{j,j+1}n_{j+2}^\\downarrow\\bigr).$$",
+      "id": "periodic-hamiltonian",
+      "lean_fragment": "noncomputable def fredkinDensity (N : ℕ) (j : Fin N) : FredkinOperator N :=\n  fredkinSite N j fredkinUp * fredkinSingletProjection N (finRotate N j) +\n    fredkinSingletProjection N j *\n      fredkinSite N (finRotate N (finRotate N j)) fredkinDown",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The word lies in $C_{a,b}(N)$ if the path starting at height $a$ stays nonnegative, touches height zero, and ends at height $b$.",
+      "id": "dyck-path-class",
+      "lean_fragment": "def fredkinDyckClass (N a b : ℕ) (w : FredkinWord N) : Prop :=\n  (∀ i ≤ N, 0 ≤ (a : ℤ) + fredkinPrefixHeight w i) ∧\n    (∃ i ≤ N, (a : ℤ) + fredkinPrefixHeight w i = 0) ∧\n    (a : ℤ) + fredkinPrefixHeight w N = b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\Xi=\\sum_{k=0}^{N/2}(-1)^k\\sum_{w\\in C_{k,k}(N)}\\prod_{j=1}^N n_j^{w_j}.$$",
+      "id": "xi-operator",
+      "lean_fragment": "noncomputable def fredkinXi (N : ℕ) : FredkinOperator N :=\n  ∑ k ∈ Finset.range (N / 2 + 1), (-1 : ℂ) ^ k •\n    ∑ w ∈ Finset.univ.filter (fredkinDyckClass N k k),\n      fredkinTensor N fun j => if w j = 0 then fredkinUp else fredkinDown",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "That is, does $[\\Xi,H]=0$ on $(\\mathbb C^2)^{\\otimes N}$?",
+      "id": "commutator",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ N : ℕ, 3 ≤ N → Even N →\n    fredkinXi N * fredkinHamiltonian N = fredkinHamiltonian N * fredkinXi N",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-31b997b16af685dcc7eb415040c77a894af8ef3a",
+  "reading": {
+    "en": {
+      "contribution": "The proposed commutation relation establishes Ξ as an exact symmetry for every even periodic Fredkin chain with distinct local sites.",
+      "credit": "Andrei G. Pronko posed the relation in §4.1 of arXiv:2507.18291v2. The TrureTuring archive at dd06a8dfa44d985b88bc969d27ca6029e9092e9c records a depth-parity proof and its formalization.",
+      "motivation": "Pronko observes spectral doubling in the zero eigenspace of the third component of total spin. The diagonal operator Ξ exchanges signs of the cyclic-shift eigenvalue.",
+      "statement": "For every even chain length $N\\ge 4$, does the Dyck-class operator $\\Xi$ commute with the periodic Fredkin Hamiltonian $H$? That is, does $[\\Xi,H]=0$ on $(\\mathbb C^2)^{\\otimes N}$?",
+      "title": "Commutation of Pronko’s Dyck-Class Operator with the Periodic Fredkin Hamiltonian"
+    },
+    "zh": {
+      "contribution": "该交换关系确立了偶数长度且局部三格点互异的周期 Fredkin 链的精确哈密顿量对称性。",
+      "credit": "Andrei G. Pronko 在 arXiv:2507.18291v2 第 4.1 节提出该关系。TrureTuring 固定版本 dd06a8dfa44d985b88bc969d27ca6029e9092e9c 登记了路径深度奇偶性证明和相应形式化解答。",
+      "motivation": "Pronko 在总自旋第三分量的零本征空间观察到能谱二重简并。对角算符 Ξ 改变循环平移本征值的符号。",
+      "statement": "对每个偶数链长 $N\\ge 4$，Dyck 路径类算符 $\\Xi$ 是否与周期 Fredkin 哈密顿量 $H$ 交换？也就是在 $(\\mathbb C^2)^{\\otimes N}$ 上是否有 $[\\Xi,H]=0$？",
+      "title": "Pronko 的 Dyck 路径类算符与周期 Fredkin 哈密顿量的交换关系"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-001402-6C8F-PronkoFredkinXiHamiltonianCommutation",
+  "review_scope": {
+    "boundary_cases": "N=4 is included. An N=2 literal cyclic extension reuses the third site and gives a counterexample to that extension, so the three-site model range is substantive. Endpoints of each Dyck path count in class membership.",
+    "correspondence": {
+      "conclusion": "ΞH=HΞ as linear operators on the entire complex tensor-product space.",
+      "correspondence": "Label one-site basis vectors by Fin 2, and number sites 0,…,N−1. The coordinate matrix of a tensor product has entries equal to products of entries of each local factor. The lifted projections are diagonal in the word basis. A permutation of sites exchanges word indices. Thus the finite matrix H equals (2.2)–(2.3) in coordinates. A balanced word has exactly one class C_{k,k}(N) with k=−min prefix height. Its signed word projector is included once in (4.1); all other words are absent. The equality of products is equivalent to the original commutator identity.",
+      "definitions": "Finite spin words index the standard tensor basis. The Pauli Z projections, site embeddings, cyclic swaps, singlet projectors and local densities reproduce §2.1. The class predicate reproduces §2.2 and the signed class sum reproduces (4.1).",
+      "hypotheses": "Every even N with the three nearest-neighbor sites distinct, equivalently N ≥ 4.",
+      "reviewer": "site-review-v1NAUxH8G66TLCOJtOQb4rQi8OhPCiUZ075_ALjWlt4",
+      "scope": "The §4.1 commutation relation [Ξ,H]=0, over even periodic chains with distinct local sites. Conjectures 1–4, the three proposed Cartan coefficients, and the analogous Motzkin annihilation question have distinct statement scopes in the batch. The shift anticommutation is described as immediate in the paper.",
+      "source_statement": "Andrei G. Pronko, Symmetries of the periodic Fredkin chain, arXiv:2507.18291v2 (30 September 2025), §4.1 printed pp. 9–10, first relation immediately after (4.1)."
+    },
+    "dependencies": "Sections 2.1, 2.2 and 4.1 and the basis convention of the fixed v2 preprint. The frozen Target.lean imports Mathlib only. Journal bibliographic identity from DOI 10.1088/1751-8121/ae1644 is confirmed by Crossref, while the preprint provides the verified full text.",
+    "domains": "Natural even chain lengths; finite spin words Fin N → Fin 2; full square complex matrices indexed by those words; integer prefix heights and natural class heights.",
+    "nonvacuity": "Every even N≥4 gives an actual chain. The balanced-word sector contains both signs of Ξ. Its orthogonal complementary word span receives zero.",
+    "preparer": "site-publication-31b997b16af685dcc7eb415040c77a894af8ef3a",
+    "reviewer": "site-review-v1NAUxH8G66TLCOJtOQb4rQi8OhPCiUZ075_ALjWlt4",
+    "source_sha256": "8aaa1f7284c0fbed7877f2dba308abcf43f8435780ed6f27deb5d5e000376e4b",
+    "target_digest": "15097aa708fde4b6a3e9121e37e9b3df854c923b3fb3e301679e77da78a09f3d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andrei G. Pronko"
+    ],
+    "locator": "§4.1, pp. 9–10, the first displayed relation after (4.1). The Hamiltonian is defined in §2.1, (2.2)–(2.3), and the Dyck classes in §2.2.",
+    "path": "README.md",
+    "prior_credit": "Andrei G. Pronko posed the relation in §4.1. The TrureTuring dossier gives a written proof by invariance of the parity of the Dyck-path depth under periodic Fredkin exchanges. The fixed Lean theorem PronkoFredkinXiCommutes.result proves the same full-space commutator identity for every even chain length with three distinct local sites.",
+    "revision": "31b997b16af685dcc7eb415040c77a894af8ef3a",
+    "sha256": "8aaa1f7284c0fbed7877f2dba308abcf43f8435780ed6f27deb5d5e000376e4b"
+  },
+  "source_digest": "8aaa1f7284c0fbed7877f2dba308abcf43f8435780ed6f27deb5d5e000376e4b",
+  "sources": {
+    "README.md": {
+      "sha256": "8aaa1f7284c0fbed7877f2dba308abcf43f8435780ed6f27deb5d5e000376e4b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Matrix\n\nabbrev FredkinWord (N : ℕ) := Fin N → Fin 2\nabbrev FredkinOperator (N : ℕ) := Matrix (FredkinWord N) (FredkinWord N) ℂ\n\n/-- Site labels 0 and 1 in the one-site spin basis denote up and down. -/\ndef fredkinPauliZ : Matrix (Fin 2) (Fin 2) ℂ := !![1, 0; 0, -1]\n\nnoncomputable def fredkinUp : Matrix (Fin 2) (Fin 2) ℂ :=\n  (1 / 2 : ℂ) • (1 + fredkinPauliZ)\n\nnoncomputable def fredkinDown : Matrix (Fin 2) (Fin 2) ℂ :=\n  (1 / 2 : ℂ) • (1 - fredkinPauliZ)\n\ndef fredkinTensor (N : ℕ) (A : Fin N → Matrix (Fin 2) (Fin 2) ℂ) :\n    FredkinOperator N :=\n  fun row col => ∏ j, A j (row j) (col j)\n\ndef fredkinSite (N : ℕ) (j : Fin N) (A : Matrix (Fin 2) (Fin 2) ℂ) :\n    FredkinOperator N :=\n  fredkinTensor N fun i => if i = j then A else 1\n\n/-- Swap the tensor factors at j and its cyclic successor. -/\ndef fredkinSwap (N : ℕ) (j : Fin N) : FredkinOperator N :=\n  Equiv.Perm.permMatrix ℂ\n    ((Equiv.swap j (finRotate N j)).arrowCongr (Equiv.refl (Fin 2)))\n\nnoncomputable def fredkinSingletProjection (N : ℕ) (j : Fin N) :\n    FredkinOperator N :=\n  (1 / 2 : ℂ) • (1 - fredkinSwap N j)\n\n/-- The periodic three-site density in (2.2). -/\nnoncomputable def fredkinDensity (N : ℕ) (j : Fin N) : FredkinOperator N :=\n  fredkinSite N j fredkinUp * fredkinSingletProjection N (finRotate N j) +\n    fredkinSingletProjection N j *\n      fredkinSite N (finRotate N (finRotate N j)) fredkinDown\n\n/-- The periodic Fredkin Hamiltonian in (2.3). -/\nnoncomputable def fredkinHamiltonian (N : ℕ) : FredkinOperator N :=\n  ∑ j, fredkinDensity N j\n\ndef fredkinPrefixHeight {N : ℕ} (w : FredkinWord N) (i : ℕ) : ℤ :=\n  ∑ j ∈ Finset.univ.filter (fun j : Fin N => j.val < i), if w j = 0 then 1 else -1\n\n/-- Start at a, stay nonnegative, touch zero, and finish at b. -/\ndef fredkinDyckClass (N a b : ℕ) (w : FredkinWord N) : Prop :=\n  (∀ i ≤ N, 0 ≤ (a : ℤ) + fredkinPrefixHeight w i) ∧\n    (∃ i ≤ N, (a : ℤ) + fredkinPrefixHeight w i = 0) ∧\n    (a : ℤ) + fredkinPrefixHeight w N = b\n\nopen Classical in\n/-- The signed sum of the projectors onto the balanced Dyck classes in (4.1). -/\nnoncomputable def fredkinXi (N : ℕ) : FredkinOperator N :=\n  ∑ k ∈ Finset.range (N / 2 + 1), (-1 : ℂ) ^ k •\n    ∑ w ∈ Finset.univ.filter (fredkinDyckClass N k k),\n      fredkinTensor N fun j => if w j = 0 then fredkinUp else fredkinDown\n\n/-- First displayed relation after (4.1), for even chains with distinct local sites. -/\ndef wishpool_target_prop : Prop :=\n  ∀ N : ℕ, 3 ≤ N → Even N →\n    fredkinXi N * fredkinHamiltonian N = fredkinHamiltonian N * fredkinXi N\n",
+    "state": "preparing",
+    "target_digest": "15097aa708fde4b6a3e9121e37e9b3df854c923b3fb3e301679e77da78a09f3d"
+  },
+  "target_id": "proposition"
+}
